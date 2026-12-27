@@ -2,8 +2,6 @@
 
 Ein reines Browser-Werkzeug, das digitale Fotos und Webcam-Aufnahmen in realistische Zeichnungen umwandelt. Alle Berechnungen finden lokal ohne Server-Upload statt.
 
-🌐 **Live-Demo:** [ralbersme.github.io/myConverter](https://github.io)
-
 ## Funktionen
 
 - **Vier Zeichenstile:** Echtzeit-Umwandlung in Bleistift, Tusche, Kohle oder Buntstift per Ebenen-Mischmodi (`color-dodge`, `multiply`, `color`).
