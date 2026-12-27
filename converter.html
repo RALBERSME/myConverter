@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konverter – SketchStudio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand">SketchStudio</a>
+        <div class="nav-links">
+          <a href="index.html">Start & Technik</a>
+          <a href="converter.html" class="active">Konverter</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header class="compact-header">
+        <h1>Foto-zu-Zeichnung Studio</h1>
+        <p>Wähle eine Datei, nutze Drag & Drop oder starte deine Webcam.</p>
+      </header>
+
+      <div class="controls-panel">
+        <div class="control-row top-actions">
+          <label for="imageUpload" class="btn primary">Foto auswählen</label>
+          <input type="file" id="imageUpload" accept="image/*" hidden />
+
+          <button id="openWebcamBtn" class="btn dark">Webcam nutzen</button>
+
+          <div class="select-group">
+            <label for="styleSelect">Stil:</label>
+            <select id="styleSelect" disabled>
+              <option value="pencil">Bleistift-Skizze</option>
+              <option value="ink">Tusche / Comic</option>
+              <option value="charcoal">Kohlezeichnung</option>
+              <option value="colored">Buntstift-Optik</option>
+            </select>
+          </div>
+
+          <div class="select-group">
+            <label for="gridSelect">Künstler-Raster:</label>
+            <select id="gridSelect" disabled>
+              <option value="0">Aus</option>
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="6">6 × 6</option>
+              <option value="8">8 × 8</option>
+            </select>
+          </div>
+
+          <button id="viewModeBtn" class="btn outline" disabled>
+            Ansicht: Nebeneinander
+          </button>
+          <button id="resetBtn" class="btn outline" disabled>Reset</button>
+          <button id="downloadBtn" class="btn secondary" disabled>
+            Speichern
+          </button>
+        </div>
+
+        <div class="control-row sliders-grid">
+          <div class="slider-group">
+            <label for="blurSlider"
+              >Strichstärke / Detail: <span id="blurValue">15</span>px</label
+            >
+            <input
+              type="range"
+              id="blurSlider"
+              min="2"
+              max="45"
+              value="15"
+              disabled
+            />
+          </div>
+
+          <div class="slider-group">
+            <label for="contrastSlider"
+              >Kontrast: <span id="contrastValue">100</span>%</label
+            >
+            <input
+              type="range"
+              id="contrastSlider"
+              min="50"
+              max="250"
+              value="100"
+              disabled
+            />
+          </div>
+
+          <div class="slider-group">
+            <label for="brightnessSlider"
+              >Helligkeit: <span id="brightnessValue">100</span>%</label
+            >
+            <input
+              type="range"
+              id="brightnessSlider"
+              min="50"
+              max="160"
+              value="100"
+              disabled
+            />
+          </div>
+
+          <div class="slider-group">
+            <label for="paperSlider"
+              >Papierstruktur: <span id="paperValue">20</span>%</label
+            >
+            <input
+              type="range"
+              id="paperSlider"
+              min="0"
+              max="100"
+              value="20"
+              disabled
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace" id="sideBySideView">
+        <div class="image-box">
+          <h3>Original (Drag & Drop hier)</h3>
+          <div class="canvas-wrapper drop-zone" id="dropZone">
+            <img id="originalPreview" alt="Originalbild Vorschau" hidden />
+            <div class="placeholder" id="origPlaceholder">
+              <strong>Bild hierher ziehen</strong>
+              <span
+                >oder oben auf „Foto auswählen“ / „Webcam nutzen“ klicken</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="image-box">
+          <h3>Zeichnung</h3>
+          <div class="canvas-wrapper">
+            <canvas id="sketchCanvas" hidden></canvas>
+            <span class="placeholder" id="sketchPlaceholder"
+              >Warte auf Foto...</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-workspace" id="compareView" hidden>
+        <h3>Vorher / Nachher Vergleich (Schieberegler bewegen)</h3>
+        <div class="compare-container" id="compareContainer">
+          <img id="compareOriginalImg" alt="Original im Vergleich" />
+          <div class="compare-overlay" id="compareOverlay">
+            <canvas id="compareSketchCanvas"></canvas>
+          </div>
+          <div class="compare-divider" id="compareDivider">
+            <div class="compare-handle">&harr;</div>
+          </div>
+        </div>
+        <div class="compare-slider-bar">
+          <span>Zeichnung</span>
+          <input type="range" id="compareRange" min="0" max="100" value="50" />
+          <span>Original</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="webcamModal" hidden>
+      <div class="modal-card">
+        <h3>Foto mit Webcam aufnehmen</h3>
+        <div class="video-wrapper">
+          <video id="webcamVideo" autoplay playsinline></video>
+        </div>
+        <p class="modal-error" id="webcamError" hidden></p>
+        <div class="modal-actions">
+          <button id="captureBtn" class="btn primary">Foto schießen</button>
+          <button id="closeWebcamBtn" class="btn outline">Abbrechen</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
